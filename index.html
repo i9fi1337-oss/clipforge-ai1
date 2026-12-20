@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090910">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style"
+content="black-translucent">
+
+<title>ClipForge AI</title>
+
+<style>
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+:root{
+--bg:#090910;
+--card:#14141e;
+--border:#292937;
+--purple:#9666ff;
+--text:#f6f5fc;
+--muted:#9292aa;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,
+"Segoe UI",sans-serif;
+}
+
+button,input,select,textarea{
+font:inherit;
+}
+
+button{
+cursor:pointer;
+color:inherit;
+}
+
+button:active{
+transform:scale(.97);
+}
+
+.app{
+max-width:780px;
+margin:auto;
+padding:20px 17px;
+padding-top:max(24px,env(safe-area-inset-top));
+padding-bottom:125px;
+}
+
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:30px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:23px;
+font-weight:850;
+letter-spacing:-1px;
+}
+
+.logoicon{
+width:41px;
+height:41px;
+border-radius:14px;
+background:linear-gradient(135deg,#ac7aff,#5432dc);
+display:grid;
+place-items:center;
+font-size:24px;
+box-shadow:0 0 30px #7343e533;
+}
+
+.purple{
+color:#aa87ff;
+}
+
+.iconbtn{
+background:#191923;
+border:1px solid var(--border);
+width:43px;
+height:43px;
+border-radius:14px;
+font-size:20px;
+}
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:23px 19px;
+border:1px solid #392b57;
+border-radius:24px;
+background:
+radial-gradient(circle at 100% 0%,#48237988,transparent 65%),
+linear-gradient(145deg,#221833,#12121e);
+}
+
+h1{
+font-size:29px;
+line-height:1.14;
+letter-spacing:-1px;
+margin:13px 0;
+}
+
+h2{
+font-size:19px;
+letter-spacing:-.45px;
+margin:26px 0 14px;
+}
+
+p{
+color:var(--muted);
+font-size:14px;
+line-height:1.55;
+}
+
+.badge{
+display:inline-flex;
+align-items:center;
+padding:6px 10px;
+border-radius:30px;
+font-size:11px;
+font-weight:700;
+background:#9965ff20;
+color:#c4a6ff;
+border:1px solid #9965ff44;
+}
+
+.urlbox{
+display:flex;
+align-items:center;
+gap:8px;
+padding:7px 8px 7px 13px;
+background:#0c0b13;
+border:1px solid #43365c;
+border-radius:15px;
+margin-top:20px;
+}
+
+.urlbox input{
+width:100%;
+min-width:0;
+border:none;
+color:white;
+background:transparent;
+outline:none;
+font-size:16px;
+}
+
+.paste{
+background:#30234c;
+border:0;
+border-radius:10px;
+padding:12px;
+color:#c6afff;
+font-size:13px;
+font-weight:650;
+}
+
+.sources{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+margin-top:14px;
+}
+
+.sources span{
+font-size:11px;
+font-weight:600;
+background:#ffffff08;
+padding:6px 9px;
+border-radius:8px;
+color:#aca7be;
+}
+
+.sourceStatus{
+color:#b99bff;
+font-size:12px;
+margin-top:10px;
+}
+
+.templates{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:10px;
+}
+
+.template{
+background:var(--card);
+border:1.5px solid var(--border);
+border-radius:17px;
+padding:13px 4px;
+text-align:center;
+transition:.2s;
+font-size:12px;
+font-weight:650;
+}
+
+.template.selected{
+border-color:#9365ff;
+background:#271c40;
+box-shadow:0 0 22px #8147fd14;
+}
+
+.template .emoji{
+display:block;
+font-size:30px;
+margin:4px 0 10px;
+}
+
+.card{
+padding:16px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:20px;
+margin-bottom:13px;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+min-height:54px;
+padding:8px 0;
+}
+
+.row+.row{
+border-top:1px solid #ffffff0b;
+}
+
+.label{
+font-size:14px;
+font-weight:550;
+}
+
+.small{
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-top:4px;
+line-height:1.4;
+}
+
+select{
+max-width:54%;
+background:#20202d;
+color:#c3a8ff;
+border:1px solid #333343;
+padding:10px;
+border-radius:10px;
+outline:none;
+font-size:14px;
+}
+
+input[type=checkbox]{
+appearance:none;
+-webkit-appearance:none;
+position:relative;
+width:46px;
+height:27px;
+min-width:46px;
+border-radius:30px;
+background:#353544;
+transition:.2s;
+margin:0;
+}
+
+input[type=checkbox]:before{
+content:"";
+position:absolute;
+width:21px;
+height:21px;
+left:3px;
+top:3px;
+background:#fff;
+border-radius:50%;
+transition:.2s;
+}
+
+input[type=checkbox]:checked{
+background:#8b5cf6;
+}
+
+input[type=checkbox]:checked:before{
+transform:translateX(19px);
+}
+
+input[type=range]{
+width:100%;
+accent-color:#9566ff;
+}
+
+input[type=color]{
+width:48px;
+height:32px;
+border:none;
+border-radius:9px;
+background:transparent;
+}
+
+textarea,.field{
+width:100%;
+background:#0d0d16;
+border:1px solid var(--border);
+border-radius:14px;
+padding:14px;
+font-size:16px;
+color:white;
+outline:none;
+resize:vertical;
+}
+
+textarea:focus,.field:focus{
+border-color:#9966ff;
+}
+
+details{
+margin-bottom:12px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+padding:16px;
+}
+
+summary{
+font-weight:650;
+font-size:15px;
+cursor:pointer;
+}
+
+details[open] summary{
+margin-bottom:14px;
+}
+
+.primary{
+width:100%;
+border:none;
+border-radius:17px;
+background:linear-gradient(105deg,#995fff,#6338dc);
+padding:20px;
+font-size:17px;
+font-weight:750;
+margin-top:15px;
+box-shadow:0 8px 35px #7042f134;
+}
+
+.secondary{
+width:100%;
+border:1px solid #373747;
+border-radius:14px;
+background:#1f1f2c;
+padding:15px;
+font-size:14px;
+font-weight:600;
+margin-top:10px;
+}
+
+.previewwrap{
+display:flex;
+justify-content:center;
+padding:10px;
+}
+
+.preview{
+width:245px;
+max-width:100%;
+aspect-ratio:9/16;
+position:relative;
+overflow:hidden;
+border-radius:19px;
+border:2px solid #36364a;
+background:
+radial-gradient(circle at 30% 30%,#53359b,transparent 55%),
+linear-gradient(150deg,#182b47,#301a42);
+}
+
+.previewScene{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:100px;
+background:
+linear-gradient(155deg,#ffffff09,#00000033);
+}
+
+.previewScene.game{
+inset:32% 0 auto;
+width:100%;
+aspect-ratio:16/9;
+background:
+linear-gradient(120deg,#0b3950,#12404b,#372262);
+font-size:50px;
+}
+
+.previewScene.duo{
+font-size:65px;
+white-space:pre-line;
+text-align:center;
+line-height:1.8;
+}
+
+.previewHook{
+position:absolute;
+top:17%;
+width:90%;
+left:5%;
+font-size:17px;
+font-weight:900;
+text-align:center;
+text-transform:uppercase;
+text-shadow:0 2px 4px black;
+overflow-wrap:anywhere;
+z-index:2;
+}
+
+.previewSub{
+position:absolute;
+bottom:19%;
+width:90%;
+left:5%;
+text-align:center;
+font-weight:900;
+font-size:17px;
+color:#ffdd00;
+text-shadow:
+-1px -1px 2px black,
+1px 1px 2px black;
+z-index:2;
+}
+
+.previewAd{
+position:absolute;
+left:5%;
+width:90%;
+height:10%;
+top:3%;
+background:#080810bb;
+color:#fff;
+font-size:11px;
+font-weight:bold;
+display:flex;
+align-items:center;
+justify-content:center;
+border:1px dashed #ffffff55;
+border-radius:7px;
+overflow:hidden;
+z-index:4;
+}
+
+.previewAd img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+nav{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:100%;
+max-width:780px;
+display:flex;
+justify-content:space-around;
+background:#11111cf5;
+backdrop-filter:blur(24px);
+-webkit-backdrop-filter:blur(24px);
+border-top:1px solid #292936;
+padding:13px 4px;
+padding-bottom:max(13px,env(safe-area-inset-bottom));
+z-index:20;
+}
+
+nav button{
+border:none;
+background:none;
+font-size:11px;
+color:#88889e;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:6px;
+width:25%;
+}
+
+nav button span{
+font-size:22px;
+}
+
+nav button.active{
+color:#ae8aff;
+}
+
+.page{
+display:none;
+}
+
+.page.active{
+display:block;
+}
+
+.notice{
+padding:13px;
+border-radius:12px;
+background:#9162ff10;
+border:1px solid #8555fa36;
+color:#bda8ef;
+font-size:13px;
+line-height:1.5;
+margin-top:15px;
+}
+
+.empty{
+text-align:center;
+padding:35px 15px;
+}
+
+.emptyIcon{
+font-size:52px;
+}
+
+#toast{
+position:fixed;
+bottom:100px;
+left:50%;
+transform:translateX(-50%);
+width:90%;
+max-width:420px;
+padding:16px;
+background:#33264d;
+color:#e0ceff;
+border:1px solid #9466ff;
+border-radius:16px;
+font-size:14px;
+text-align:center;
+display:none;
+z-index:100;
+}
+
+.fileinput{
+width:100%;
+color:#aaaac0;
+font-size:13px;
+margin:14px 0;
+}
+
+.fileinput::file-selector-button{
+background:#382653;
+color:white;
+border:0;
+border-radius:10px;
+padding:12px;
+margin-right:10px;
+}
+
+@media(min-width:600px){
+.templates{
+grid-template-columns:repeat(6,minmax(0,1fr));
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+<div class="logo">
+<div class="logoicon">ϟ</div>
+<div>ClipForge <span class="purple">AI</span></div>
+</div>
+
+<button class="iconbtn"
+onclick="openPage('settings')">⚙</button>
+</header>
+
+<section class="page active" id="home">
+
+<div class="hero">
+
+<div class="badge">✦ ПЕРСОНАЛЬНАЯ СТУДИЯ</div>
+
+<h1>Одно видео.<br>
+<span class="purple">Десятки нарезок.</span></h1>
+
+<p>
+Вставь ссылку и настрой будущие ролики.
+</p>
+
+<div class="urlbox">
+<span>🔗</span>
+
+<input id="videoUrl"
+type="url"
+placeholder="Вставьте ссылку..."
+autocomplete="off">
+
+<button class="paste" onclick="pasteLink()">
+Вставить
+</button>
+</div>
+
+<div class="sources">
+<span>YouTube</span>
+<span>Twitch</span>
+<span>Kick</span>
+<span>VK</span>
+<span>TikTok</span>
+<span>+ Другие</span>
+</div>
+
+<div class="sourceStatus" id="sourceStatus"></div>
+
+</div>
+
+<h2>Шаблон монтажа</h2>
+
+<div class="templates">
+
+<button class="template selected"
+data-template="podcast">
+<span class="emoji">🎙️</span>
+Подкаст
+</button>
+
+<button class="template"
+data-template="game">
+<span class="emoji">🎮</span>
+Геймплей
+</button>
+
+<button class="template"
+data-template="viral">
+<span class="emoji">⚡</span>
+Viral
+</button>
+
+<button class="template"
+data-template="duo">
+<span class="emoji">👥</span>
+Диалог
+</button>
+
+<button class="template"
+data-template="stream">
+<span class="emoji">🎥</span>
+Стример
+</button>
+
+<button class="template"
+data-template="cinema">
+<span class="emoji">🎬</span>
+Кино
+</button>
+
+</div>
+
+<h2>Параметры нарезки</h2>
+
+<div class="card">
+
+<div class="row">
+<div class="label">Длительность</div>
+<select id="duration" data-save>
+<option>Автоматически</option>
+<option>15–30 сек.</option>
+<option selected>30–60 сек.</option>
+<option>60–90 сек.</option>
+<option>90–180 сек.</option>
+</select>
+</div>
+
+<div class="row">
+<div class="label">Количество</div>
+<select id="count" data-save>
+<option>Автоматически</option>
+<option>3</option>
+<option>5</option>
+<option>10</option>
+<option>15</option>
+<option>20</option>
+<option>30</option>
+<option>50</option>
+</select>
+</div>
+
+<div class="row">
+<div class="label">Качество</div>
+<select id="quality" data-save>
+<option>720p HD</option>
+<option selected>1080p Full HD</option>
+<option>1440p 2K</option>
+<option>2160p 4K</option>
+</select>
+</div>
+
+<div class="row">
+<div class="label">Формат</div>
+<select id="ratio" data-save>
+<option value="9/16">9:16 Вертикальный</option>
+<option value="16/9">16:9 Горизонтальный</option>
+<option value="1/1">1:1 Квадрат</option>
+<option value="4/5">4:5 Instagram</option>
+</select>
+</div>
+
+<div class="row">
+<div class="label">Частота кадров</div>
+<select id="fps" data-save>
+<option>Исходная</option>
+<option>30 FPS</option>
+<option>60 FPS</option>
+</select>
+</div>
+
+</div>
+
+<h2>✦ Искусственный интеллект</h2>
+
+<div class="card">
+
+<div class="row">
+<div class="label">
+Поиск лучших моментов
+<span class="small">Анализ содержания</span>
+</div>
+<input type="checkbox" id="ai" checked data-save>
+</div>
+
+<div class="row">
+<div class="label">Режим поиска</div>
+<select id="mode" data-save>
+<option>Вирусные</option>
+<option>Смешные</option>
+<option>Игровые</option>
+<option>Эмоциональные</option>
+<option>Конфликты</option>
+<option>Полезные</option>
+<option>Интересные истории</option>
+<option>Свой запрос</option>
+</select>
+</div>
+
+<p>Задание для нейросети</p>
+
+<textarea id="prompt" data-save rows="4"
+placeholder="Например: найди самые смешные моменты, убери рекламу, не обрывай мысли на середине..."></textarea>
+
+</div>
+
+<h2>Умный монтаж</h2>
+
+<div class="card">
+
+<div class="row">
+<div class="label">
+🎥 Авторакурс
+<span class="small">Фокус на говорящем</span>
+</div>
+<input type="checkbox" id="tracking" checked data-save>
+</div>
+
+<div class="row">
+<div class="label">✂️ Удаление пауз</div>
+<input type="checkbox" id="silence" checked data-save>
+</div>
+
+<div class="row">
+<div class="label">✨ Улучшение качества</div>
+<input type="checkbox" id="enhance" checked data-save>
+</div>
+
+<div class="row">
+<div class="label">🔊 Улучшение звука</div>
+<input type="checkbox" id="sound" checked data-save>
+</div>
+
+<div class="row">
+<div class="label">⚡ Динамические эффекты</div>
+<input type="checkbox" id="effects" checked data-save>
+</div>
+
+<div class="row">
+<div class="label">🔍 Автоматический зум</div>
+<input type="checkbox" id="zoom" data-save>
+</div>
+
+</div>
+
+<details>
+<summary>💬 Настройка субтитров</summary>
+
+<div class="row">
+<div class="label">Добавлять субтитры</div>
+<input type="checkbox" id="subs" checked data-save>
+</div>
+
+<div class="row">
+<div class="label">Стиль</div>
+
+<select id="subStyle" data-save>
+<option>Viral</option>
+<option>Classic</option>
+<option>Karaoke</option>
+<option>Neon</option>
+<option>Minimal</option>
+<option>Pop</option>
+</select>
+</div>
+
+<div class="row">
+<div class="label">Цвет текста</div>
+<input type="color" id="subColor"
+value="#ffdd00" data-save>
+</div>
+
+<div class="row">
+<div class="label">Цвет активного слова</div>
+<input type="color" id="activeColor"
+value="#00ff88" data-save>
+</div>
+
+<p>Размер текста</p>
+
+<input type="range" id="subSize"
+min="10" max="30" value="17" data-save>
+
+<p>Положение по вертикали</p>
+
+<input type="range" id="subPosition"
+min="5" max="75" value="19" data-save>
+
+<div class="row">
+<div class="label">Заглавные буквы</div>
+<input type="checkbox" id="uppercase" checked data-save>
+</div>
+
+</details>
+
+<details>
+<summary>🔥 Заголовок и хук</summary>
+
+<div class="row">
+<div class="label">Добавлять хук</div>
+<input type="checkbox" id="hook" checked data-save>
+</div>
+
+<div class="row">
+<div class="label">Генерация через AI</div>
+<input type="checkbox" id="autoHook" checked data-save>
+</div>
+
+<input class="field"
+id="hookText"
+data-save
+placeholder="Собственный заголовок">
+
+<div class="row">
+<div class="label">Отображение</div>
+<select id="hookDuration" data-save>
+<option>Весь ролик</option>
+<option>3 секунды</option>
+<option>5 секунд</option>
+<option>10 секунд</option>
+</select>
+</div>
+
+<p>Положение заголовка</p>
+
+<input type="range" id="hookPosition"
+min="3" max="75" value="17" data-save>
+
+</details>
+
+<details>
+<summary>📢 Рекламный баннер</summary>
+
+<div class="row">
+<div class="label">
+Использовать рекламу
+<span class="small">Поверх видео без пауз</span>
+</div>
+<input type="checkbox" id="ad" data-save>
+</div>
+
+<input type="file"
+class="fileinput"
+id="bannerFile"
+accept="image/png,image/jpeg,image/webp,image/gif">
+
+<div class="row">
+<div class="label">Расположение</div>
+<select id="adPosition" data-save>
+<option value="top">Сверху</option>
+<option value="center">По центру</option>
+<option value="bottom">Снизу</option>
+</select>
+</div>
+
+<p>Размер баннера</p>
+
+<input type="range" id="adSize"
+min="20" max="100" value="90" data-save>
+
+<p>Непрозрачность</p>
+
+<input type="range" id="adOpacity"
+min="0" max="100" value="100" data-save>
+
+<div class="row">
+<div class="label">Длительность</div>
+<select id="adDuration" data-save>
+<option>Весь ролик</option>
+<option>Первые 5 секунд</option>
+<option>Первые 10 секунд</option>
+<option>Последние 10 секунд</option>
+</select>
+</div>
+
+<div class="row">
+<div class="label">Версия без рекламы</div>
+<input type="checkbox" id="noAdCopy" data-save>
+</div>
+
+</details>
+
+<h2>Предпросмотр оформления</h2>
+
+<div class="card">
+
+<div class="previewwrap">
+
+<div class="preview" id="preview">
+
+<div class="previewScene" id="previewScene">
+🎙️
+</div>
+
+<div class="previewHook" id="previewHook">
+Он рассказал всю правду
+</div>
+
+<div class="previewSub" id="previewSub">
+Я НЕ ОЖИДАЛ 
